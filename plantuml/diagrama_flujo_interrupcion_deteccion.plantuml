@@ -1,0 +1,55 @@
+@startuml
+
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 200
+
+title Flujo de interrupción de la BO antes de publicar el mejor resultado, sin la finalización de la GUI
+
+actor       Usuario     as U
+participant "Hilo GUI"         as GUI
+participant "Hilo RT"          as RT
+participant "Hilo NRT_BO"      as NRT
+
+note over NRT
+  Hilo NRT estaba activo
+end note
+
+activate NRT
+
+== Solicitud de parada ==
+
+alt Usuario pulsa "Stop BO"
+  U -> GUI : Click "Stop BO"
+  activate GUI
+else Cambia periodo RT a uno distinto\n(update(PERIOD) y new_period != period)
+else Se llama al destructor\nde la clase del módulo\n(~BidirectionalChemicalSynapseBO())
+end
+
+GUI ->> NRT : stop_BO.store(true, relaxed)
+deactivate GUI
+
+== Detección de la parada por el hilo NRT ==
+
+NRT -> NRT : Detecta stop_BO.load(relaxed) == true
+
+alt NRT_BO detecta parada en\niteración del bucle de\nevaluación de candidatos
+  opt Parada detectada en iteración\nde la espera activa para que\nRT llene buffers\n(RT_storing.load(relaxed) == true)
+    NRT ->> RT : RT_storing.store(false, relaxed)
+    activate RT
+    RT -> RT :  Detecta RT_storing.load(relaxed) == false\nDeja de almacenar datos
+    deactivate RT
+  end
+  NRT -> NRT : throw StopEvaluation()\nBO termina\ncatch fuera de la BO
+else NRT_BO detecta parada en función operator()\nde StopFunctor (entre evaluaciones)
+  NRT -> NRT : return true\nBO termina
+else NRT_BO en cualquier otro lugar\nen que se compruebe parada
+end
+
+NRT -> NRT : Detecta stop_BO.load(relaxed) == true
+NRT ->> GUI : invokeMethod("stop_BO_event_async")
+deactivate NRT
+activate GUI
+
+@enduml
