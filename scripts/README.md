@@ -41,8 +41,6 @@ python bo_history_plot.py <input_jsonl> [optionals]
 | `--xtick_step <int>` | Major x-axis tick step for all scores plots. |
 | `--xminor_step <int>` | Minor x-axis tick step for the single-run scores plot. |
 
----
-
 ## [`hindmarsh-rose_modified_plot.py`](hindmarsh-rose_modified_plot.py)
 
 Plots the voltage trace of the **modified Hindmarsh-Rose neuron** model from a CSV with its time series of variables.
@@ -54,8 +52,6 @@ The **execution** can be done with the **Makefile** knowing that the plot file g
 ```bash
 python hindmarsh-rose_modified_plot.py
 ```
-
----
 
 ## [`offline_syn_plot.py`](offline_syn_plot.py)
 
@@ -75,8 +71,6 @@ python offline_syn_plot.py <input_csv> <output_png> <plot_mode> <pre_is_reg>
 | `output_png` | Path to the output PNG file. |
 | `plot_mode` | Current to show: `-1` (none), `0` (i_fast), `1` (i_slow), or `2` (i, i_fast and i_slow). |
 | `pre_is_reg` | Presynaptic neuron flag: `0` (model) or `1` (recording). |
-
----
 
 ## [`rtxi_syn_plot.py`](rtxi_syn_plot.py)
 
@@ -106,8 +100,6 @@ python rtxi_syn_plot.py <input_h5> <output_png> <plot_mode_12> <plot_mode_21> <n
 |---|---|
 | [h5py](https://www.h5py.org/) | HDF5 files reading |
 
----
-
 ## Common Python plotting scripts requirements
 
 | Requirement | Description |
@@ -115,8 +107,6 @@ python rtxi_syn_plot.py <input_h5> <output_png> <plot_mode_12> <plot_mode_21> <n
 | [numpy](https://numpy.org/) | Numerical computations |
 | [matplotlib](https://matplotlib.org/) | Plot generation |
 | [pandas](https://pandas.pydata.org/) | CSV files reading |
-
----
 
 ## [`offline_i_executor.sh`](offline_i_executor.sh)
 

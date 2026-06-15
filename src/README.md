@@ -18,8 +18,6 @@ The **compilation** and **execution** can be done with the **Makefile**. The exe
 |---|---|---|
 | [Neun](https://github.com/GNB-UAM/Neun/tree/437c5b95898a0542f2c96a5344856d8dac12ad52) | Neuronal and synapse model library to build dynamical systems | commit `437c5b9` |
 
----
-
 ## [`offline_syn_sim.cpp`](offline_syn_sim.cpp)
 
 Simulates the **unidirectional** synaptic interaction from a CSV **recording from a living neuron** to a modified Hindmarsh-Rose neuronal **model**, using both components of the current with the parameters specified on a YAML file, which is the result of an **offline** Bayesian Optimization (BO). It calculates and stores the time series of the **membrane potentials and synaptic currents** in a specfied CSV file.
