@@ -1,6 +1,6 @@
 # RTXI workspace configurations
 
-**RTXI 2.3 workspace configuration files** (`.set`) used to perform the online bayesian optimization of the synapse parameters (also works as a normal synapse module after the optimization). Each file stores the modules with their parameters and connections. They implement the **bidirectional** synapse between **two modified Hindmarsh-Rose model neurons**, with only the **slow component** of the current **in one direction** and the **fast** one **in the other**.
+**RTXI 2.3 workspace configuration files** (`.set`) used to perform the online bayesian optimization of the synapse parameters (also works as a normal synapse module after the optimization). Each file stores the modules with their parameters and connections.
 
 | File | Description |
 |---|---|

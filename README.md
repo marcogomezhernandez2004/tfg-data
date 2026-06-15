@@ -4,6 +4,12 @@ This repository contains the **data, figures and the codes involved with them** 
 
 To see the code of the main programs of the thesis (the bayesian optimization programs) and their details, see the tfg-code repository: [tfg-code](https://github.com/marcogomezhernandez2004/tfg-code).
 
+## Implementations overview
+
+The **offline** implementation uses an **unidirectional** synapse, searching for **both components of the current** (fast and slow). The presynaptic neuron is a CSV **recording from a living neuron**, and the postsynaptic one a modified Hindmarsh-Rose neuronal **model** (includes the *v_h* parameter and uses specific parameter values).
+
+On the other hand, the **online** implementation uses a **bidirectional** chemical synapse and searches for the **fast component** in **one direction** and the **slow component** in the **other**. In this case, both neurons are modified Hindmarsh-Rose **models**.
+
 ## Repository structure
 
 | Directory | Description |
@@ -21,15 +27,15 @@ To see the code of the main programs of the thesis (the bayesian optimization pr
 
 ## Makefile targets
 
-The `Makefile` automates compilation, simulation, and figure/data generation. All intermediate directories (`bin/`, `data/`, `figures/`) are created automatically.
+The `Makefile` automates compilation, simulation, and figure/data generation. All intermediate directories (`bin/`, [`data/`](data/), [`figures/`](figures/)) are created automatically.
 
 The available targets are listed below. If one of the dependencies of a target is not present, the target(s) that generate(s) it will be executed **recursively**. Some targets are not described here because they are described in their corresponding subdirectory READMEs. In the targets below, `*` can be either `phase` or `antiphase`.
 
 - `all` (default): runs every target listed below.
 - `clean`: removes all generated binaries, data files, and figures.
 - `bin/hindmarsh-rose_modified_sim`: compiles the modified Hindmarsh-Rose neuron simulator.
-- `data/hindmarsh-rose_modified.csv`
-- `figures/hindmarsh-rose_modified.png`
+- [`data/hindmarsh-rose_modified.csv`](data/hindmarsh-rose_modified.csv)
+- [`figures/hindmarsh-rose_modified.png`](figures/hindmarsh-rose_modified.png)
 - `bin/offline_syn_sim`: compiles the offline synapse simulator.
 - `data/offline_syn_i_*.csv`
 - `figures/offline_syn_i_*.png`

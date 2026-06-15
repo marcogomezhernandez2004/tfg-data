@@ -18,19 +18,15 @@
 
 ## Files
 
-First of all, it must be mentioned that the **offline** implementation used an **unidirectional** synapse, searching for **both components of the current** (fast and slow). The presynaptic neuron was a CSV **recording from a living neuron**, and the postsynaptic one was a modified Hindmarsh rose neuronal **model**.
-
-On the other hand, the **online** implementation used a **bidirectional** chemical synapse and searched for the **fast component** in **one direction** and the **slow component** in the **other**. In this case, both neurons were modified Hindmarsh-Rose **models**.
-
 In the filenames and descriptions below, `*` can be either `phase` or `antiphase`, indicating the target dynamics searched during the bayesian optimization (BO).
 
 | File | Description | Generator |
 |---|---|---|
-| `hindmarsh-rose_modified.csv` | Time series of **variables** of the **modified Hindmarsh-Rose neuronal model**. Columns: `t, x, y, z` (time, variable x/membrane voltage, variable y, variable z). | `bin/hindmarsh-rose_modified_sim` |
+| [`hindmarsh-rose_modified.csv`](hindmarsh-rose_modified.csv) | Time series of **variables** of the **modified Hindmarsh-Rose neuronal model**. Columns: `t, x, y, z` (time, variable x/membrane voltage, variable y, variable z). | `bin/hindmarsh-rose_modified_sim` |
 | `offline_syn_i_*.csv` | Time series of the **membrane potentials and synaptic currents** simulated with the **result parameters** of the **offline BO**. Columns: `t, v_pre, v_post, i, i_fast, i_slow`. | `bin/offline_syn_sim` |
-| `sample_syn_params_i_*_<run_number>.yaml` | Result parameters from a **representative offline BO run** of the 20 performed (run 5 for `phase`, run 19 for `antiphase`; 20 performed for each one). | Offline BO via `scripts/offline_i_executor.sh` |
+| `sample_syn_params_i_*_<run_number>.yaml` | Result parameters from a **representative offline BO run** of the 20 performed (run 5 for `phase`, run 19 for `antiphase`; 20 performed for each one). | Offline BO via [`scripts/offline_i_executor.sh`](../scripts/offline_i_executor.sh) |
 | `rtxi_syn_model_ifast_islow_*.h5` | Time series of the **membrane potentials and synaptic currents** recorded **in RTXI** with the **result parameters** of the **online/RTXI BO**, and other data. | `data_recorder` RTXI module |
-| `bo_history_offline_syn_i_*.jsonl` | **BO history** of the **20 executions** of the **offline** BO. | Offline BO via `scripts/offline_i_executor.sh` |
+| `bo_history_offline_syn_i_*.jsonl` | **BO history** of the **20 executions** of the **offline** BO. | Offline BO via [`scripts/offline_i_executor.sh`](../scripts/offline_i_executor.sh) |
 | `bo_history_rtxi_syn_model_ifast_islow_*.jsonl` | **BO history** of the **online/RTXI** BO, with only one execution. | Online/RTXI BO module |
-| `bo_history_offline_syn_i_*_avg_execution_time.txt` | **Mean** and **standard deviation** of **execution times** across the 20 **offline** BO runs. | `scripts/bo_history_plot.py` |
-| `bo_history_offline_syn_i_*_avg_best_params.csv` | **Mean** and **standard deviation** of **result parameters** across the 20 **offline** BO runs. Columns: `param, mean, std`. | `scripts/bo_history_plot.py` |
+| `bo_history_offline_syn_i_*_avg_execution_time.txt` | **Mean** and **standard deviation** of **execution times** across the 20 **offline** BO runs. | [`scripts/bo_history_plot.py`](../scripts/bo_history_plot.py) |
+| `bo_history_offline_syn_i_*_avg_best_params.csv` | **Mean** and **standard deviation** of **result parameters** across the 20 **offline** BO runs. Columns: `param, mean, std`. | [`scripts/bo_history_plot.py`](../scripts/bo_history_plot.py) |

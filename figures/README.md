@@ -1,14 +1,14 @@
 # Generated plots and exported diagrams
 
-All figures are generated via scripts or exported from Draw.io/PlantUML sources.
+All the plots are generated via Python scripts and the diagrams via Draw.io/PlantUML sources (PlantUML ones generate the flowcharts, and Draw.io the other schemas).
 
 ## Hindmarsh-Rose neuron
+
+The following plot shows the behavior of the modified Hindmarsh-Rose model neuron.
 
 ![hindmarsh-rose_modified](hindmarsh-rose_modified.png)
 
 ## Offline implementation
-
-In this implementation, the bayesian optimization (BO) searched for **both components of the synaptic current** (fast and slow).
 
 ### Diagrams
 
@@ -41,8 +41,6 @@ The following diagram shows the **interaction of the neurons** in this implement
 ![bo_history_offline_syn_i_antiphase_ard_lss](bo_history_offline_syn_i_antiphase_ard_lss.png)
 
 ## Online/RTXI implementation
-
-In this implementation, the BO searched for **one component of the synaptic current in one direction and the other one in the other** (the fast one in one direction and the slow one in the other).
 
 ### Diagrams
 
